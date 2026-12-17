@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feliz Año Nuevo 2027</title>
+<meta name="claude:search" content="Una felicitación interactiva de Año Nuevo 2027. Hay fuegos artificiales de fondo, un regalo que se abre y inicia una cuenta regresiva de 10 segundos con animaciones y sonidos. Al llegar a cero estallan fuegos artificiales y confeti y aparece un mensaje de feliz año nuevo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#04040f;--text:#fff;--gold:#ffd36b;--pink:#ff4d9d;--cyan:#4de1ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04040f}}
+:root[data-theme="dark"]{--bg:#04040f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+.stage{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow-y:auto}
+.hide{display:none!important}
+h2{font-size:clamp(1.2rem,5vw,1.8rem);font-weight:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+#gift{font-size:7.5rem;background:none;border:0;cursor:pointer;animation:wig 1.5s infinite;filter:drop-shadow(0 0 25px rgba(255,211,107,.7))}
+@keyframes wig{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.12)}}
+#open{margin-top:14px;padding:14px 28px;font:inherit;font-size:1.15rem;color:#1b1030;background:linear-gradient(90deg,var(--gold),#ff9f43);border:0;border-radius:40px;cursor:pointer;box-shadow:0 0 28px rgba(255,211,107,.6)}
+.sub{opacity:.85;margin:6px 0 0;font-size:1.05rem}
+#cd{position:relative;width:70vmin;height:70vmin;max-width:380px;max-height:380px;display:flex;align-items:center;justify-content:center}
+#num{font-size:clamp(7rem,38vmin,15rem);font-weight:bold;line-height:1;color:var(--c,#fff);text-shadow:0 0 30px var(--c,#fff),0 0 80px var(--c,#fff);animation:beat 1s ease-out both}
+@keyframes beat{0%{transform:scale(2.4);opacity:0;filter:blur(14px)}25%{transform:scale(1);opacity:1;filter:blur(0)}85%{transform:scale(.95);opacity:1}100%{transform:scale(.6);opacity:0;filter:blur(6px)}}
+.ring{position:absolute;inset:0;border:4px solid var(--c,#fff);border-radius:50%;opacity:0;animation:ring 1s ease-out both}
+.ring.b{animation-delay:.15s}
+@keyframes ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+#spin{position:absolute;inset:-6%;border-radius:50%;border:3px dashed rgba(255,255,255,.35);animation:rot 4s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+#cdlabel{margin-top:10px;letter-spacing:.4em;text-transform:uppercase;opacity:.8}
+#big{font-size:clamp(2.6rem,13vw,5.5rem);line-height:1.05;margin:0;font-weight:bold;background:linear-gradient(90deg,#ffd36b,#ff4d9d,#4de1ff,#ffd36b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite,zoom 1.4s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 18px rgba(255,211,107,.6))}
+@keyframes shine{to{background-position:300% 0}}
+@keyframes zoom{from{transform:scale(.1) rotate(-10deg);opacity:0}}
+#year{font-size:clamp(4rem,24vw,9rem);font-weight:bold;margin:0;color:var(--gold);text-shadow:0 0 25px #ff9f43,0 0 70px #ff4d9d;animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{from{transform:scale(1)}to{transform:scale(1.07);text-shadow:0 0 40px #ffd36b,0 0 110px #4de1ff}}
+.line{opacity:0;transform:translateY(24px);margin:.45em 0}
+.line.on{animation:up 1s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.l1{font-size:clamp(1.5rem,6.5vw,2.3rem);color:var(--cyan);text-shadow:0 0 16px var(--cyan)}
+.l2{font-size:clamp(1.8rem,8vw,3rem);font-weight:bold;color:var(--pink);text-shadow:0 0 20px var(--pink)}
+.l3{font-size:clamp(1.1rem,4.6vw,1.5rem);max-width:480px;line-height:1.5;opacity:.95}
+.l3 b{color:var(--gold)}
+.l4{font-size:2.2rem;letter-spacing:.3em}
+#again{margin-top:14px;padding:10px 22px;font:inherit;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);border-radius:30px;cursor:pointer}
+#mute{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;width:46px;height:46px;border-radius:50%;border:0;font-size:1.3rem;background:rgba(255,255,255,.18);color:#fff;display:none;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<button id="mute" aria-label="Sonido">🔊</button>
+
+<div class="stage" id="s1">
+  <h2>Tengo algo para ti</h2>
+  <button id="gift" aria-label="Regalo">🎁</button>
+  <p class="sub">Un regalo para despedir el año…</p>
+  <button id="open">Abre este regalo especial</button>
+</div>
+
+<div class="stage hide" id="s2">
+  <div id="cd"><div id="spin"></div><div id="num"></div></div>
+  <div id="cdlabel">Cuenta regresiva</div>
+</div>
+
+<div class="stage hide" id="s3">
+  <p id="big">¡Feliz Año Nuevo!</p>
+  <p id="year">2027</p>
+  <p class="line l1" id="a">Quiero contar contigo un año más</p>
+  <p class="line l2" id="b">¡Eres increíble! ✨</p>
+  <p class="line l3" id="c3">Que este <b>2027</b> te regale <b>salud</b>, <b>amor</b>, <b>alegría</b> y la fuerza para cumplir <b>todos tus sueños</b>. Gracias por estar, por ser como eres y por hacer todo más bonito.</p>
+  <p class="line l4" id="d">🎆🥂🎇</p>
+  <button id="again" class="line">Ver de nuevo 🔁</button>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$("c"),g=cv.getContext("2d"),W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener("resize",size);
+var rockets=[],parts=[],conf=[],rate=.012;
+/* audio */
+var ctx=null,master=null,muted=false,nb=null;
+function initAudio(){if(ctx)return;try{var AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();master=ctx.createGain();master.gain.value=.6;master.connect(ctx.destination);
+ nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);var d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;$("mute").style.display="block"}catch(e){}}
+function boom(v){if(!ctx)return;var t=ctx.currentTime,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),gn=ctx.createGain();
+ s.buffer=nb;f.type="lowpass";f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(80,t+.7);
+ gn.gain.setValueAtTime(v||.5,t);gn.gain.exponentialRampToValueAtTime(.001,t+.8);s.connect(f);f.connect(gn);gn.connect(master);s.start(t);s.stop(t+.9)}
+function tone(fr,d,v,type){if(!ctx)return;var t=ctx.currentTime,o=ctx.createOscillator(),gn=ctx.createGain();o.type=type||"sine";o.frequency.value=fr;
+ gn.gain.setValueAtTime(v,t);gn.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(gn);gn.connect(master);o.start(t);o.stop(t+d+.05)}
+function fanfare(){[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){tone(f,.9,.18,"triangle");tone(f*2,.6,.06)},i*110)})}
+$("mute").onclick=function(){muted=!muted;if(master)master.gain.value=muted?0:.6;$("mute").textContent=muted?"🔇":"🔊"};
+/* fireworks */
+function launch(x,tx,ty){rockets.push({x:x==null?Math.random()*W:x,y:H,tx:tx==null?W*(.15+Math.random()*.7):tx,ty:ty==null?H*(.12+Math.random()*.4):ty,h:Math.random()*360})}
+function burst(x,y,h,big){
+ var n=big?140:70+Math.floor(Math.random()*40),type=Math.floor(Math.random()*3);
+ for(var i=0;i<n;i++){var a=Math.PI*2*i/n,sp=(big?5:2+Math.random()*3.5)*(type==1?1:.6+Math.random()*.6);
+  parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,d:.008+Math.random()*.012,h:type==2?h+Math.random()*80:h,s:type==0?1:0})}
+ boom(big?.6:.3)}
+function confetti(){for(var i=0;i<160;i++)conf.push({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:Math.random()*2-1,vy:2+Math.random()*3,r:Math.random()*6,vr:Math.random()*.2-.1,h:Math.random()*360})}
+function frame(){
+ g.globalCompositeOperation="source-over";g.fillStyle="rgba(4,4,15,.22)";g.fillRect(0,0,W,H);
+ g.globalCompositeOperation="lighter";
+ if(Math.random()<rate)launch();
+ for(var i=rockets.length-1;i>=0;i--){var r=rockets[i],dx=r.tx-r.x,dy=r.ty-r.y,dist=Math.hypot(dx,dy);
+  if(dist<12){burst(r.x,r.y,r.h,r.big);rockets.splice(i,1);continue}
+  r.x+=dx/dist*9;r.y+=dy/dist*9;g.fillStyle="hsl("+r.h+",100%,80%)";g.beginPath();g.arc(r.x,r.y,2.2,0,6.3);g.fill()}
+ for(var j=parts.length-1;j>=0;j--){var p=parts[j];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.vy*=.985;p.l-=p.d;
+  if(p.l<=0){parts.splice(j,1);continue}
+  g.fillStyle="hsla("+p.h+",100%,"+(p.s&&Math.random()<.3?95:60)+"%,"+p.l+")";g.beginPath();g.arc(p.x,p.y,1.8*p.l+.6,0,6.3);g.fill()}
+ g.globalCompositeOperation="source-over";
+ for(var k=conf.length-1;k>=0;k--){var c=conf[k];c.x+=c.vx+Math.sin(c.y/30);c.y+=c.vy;c.r+=c.vr;if(c.y>H+20){conf.splice(k,1);continue}
+  g.save();g.translate(c.x,c.y);g.rotate(c.r);g.fillStyle="hsl("+c.h+",90%,60%)";g.fillRect(-4,-2,8,4+c.r%3);g.restore()}
+ requestAnimationFrame(frame)}
+g.fillStyle="#04040f";g.fillRect(0,0,W,H);frame();
+cv.addEventListener("pointerdown",function(e){launch(e.clientX,e.clientX,e.clientY)});
+/* secuencia */
+var cols=["#ff4d6d","#ffd36b","#4de1ff","#7cff9a","#ff9f43","#c77dff","#ff4d9d","#4de1ff","#ffd36b","#ff4d6d"];
+function megaShow(){for(var i=0;i<14;i++)(function(i){setTimeout(function(){var q={x:Math.random()*W,y:H,tx:W*(.1+Math.random()*.8),ty:H*(.1+Math.random()*.45),h:Math.random()*360,big:true};rockets.push(q)},i*180)})(i)}
+function start(){
+ initAudio();$("s1").classList.add("hide");$("s2").classList.remove("hide");rate=.03;
+ var n=10;
+ function tick(){
+  var el=$("num"),col=cols[10-n];
+  $("cd").style.setProperty("--c",col);
+  $("cd").querySelectorAll(".ring").forEach(function(x){x.remove()});
+  el.style.animation="none";el.offsetWidth;el.style.animation="";
+  el.textContent=n;el.style.setProperty("--c",col);
+  ["","b"].forEach(function(c){var r=document.createElement("div");r.className="ring "+c;r.style.setProperty("--c",col);$("cd").appendChild(r)});
+  tone(300+(10-n)*60,.25,.25,"square");tone(150,.4,.3);
+  launch();if(n<=5){launch();rate=.08}
+  if(n<=3){boom(.35)}
+  n--;
+  if(n>=1)setTimeout(tick,1000);else setTimeout(finale,1000)}
+ tick()}
+function finale(){
+ $("s2").classList.add("hide");$("s3").classList.remove("hide");rate=.1;
+ megaShow();confetti();fanfare();
+ setTimeout(function(){confetti();megaShow()},2500);
+ [["a",1400],["b",2600],["c3",3800],["d",5200],["again",6200]].forEach(function(x){setTimeout(function(){$(x[0]).classList.add("on")},x[1])});
+ var life=setInterval(function(){confetti()},6000);setTimeout(function(){clearInterval(life)},30000)}
+$("open").onclick=start;$("gift").onclick=start;
+$("again").onclick=function(){location.reload()};
+setTimeout(function(){launch();launch()},400);
+})();
+</script>
+</body>
+</html>
